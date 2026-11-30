@@ -217,6 +217,8 @@ public partial class MainWindow : Window
 
     void ToggleGame()
     {
+        // the game bar is only to look at: the mouse goes through it (Ctrl+Alt+G leaves game mode)
+        Native.SetClickThrough(new System.Windows.Interop.WindowInteropHelper(this).Handle, mode != Mode.Game);
         if (mode == Mode.Game)
         {
             gameCts?.Cancel();

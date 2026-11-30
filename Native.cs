@@ -83,6 +83,15 @@ static class Native
         SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr((ex | WS_EX_TOOLWINDOW) & ~WS_EX_APPWINDOW));
     }
 
+    /// Click-through: the mouse ignores the window and reaches whatever is under it (the window is already layered: AllowsTransparency).
+    public static void SetClickThrough(IntPtr hwnd, bool on)
+    {
+        const int GWL_EXSTYLE = -20;
+        const long WS_EX_TRANSPARENT = 0x20;
+        var ex = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
+        SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr(on ? ex | WS_EX_TRANSPARENT : ex & ~WS_EX_TRANSPARENT));
+    }
+
     public static bool IsToolWindow(IntPtr hwnd) => (GetWindowLongPtr(hwnd, -20).ToInt64() & 0x80) != 0;
 
     public static int ForegroundPid() { GetWindowThreadProcessId(GetForegroundWindow(), out var pid); return pid; }

@@ -276,6 +276,7 @@ public partial class NotchWindow : Window
     void UpdateInput()
     {
         if (TryGetPlatformHandle()?.Handle is not { } handle) return;
+        if (mode == Mode.Game) { X11Input.SetInputRect(handle, 0, 0, 0, 0); return; } // the game bar is only to look at
         var s = RenderScaling;
         var (w, h, _) = SizeOf(mode);
         w = Math.Max(w, Notch.Bounds.Width);

@@ -128,7 +128,8 @@ static class X11Input
             if (display == IntPtr.Zero) { broken = true; return; }
             const int ShapeInput = 2, ShapeSet = 0, Unsorted = 0;
             XShapeCombineRectangles(display, window, ShapeInput, 0, 0,
-                new[] { new XRectangle { X = (short)x, Y = (short)y, Width = (ushort)Math.Max(1, w), Height = (ushort)Math.Max(1, h) } }, 1, ShapeSet, Unsorted);
+                new[] { new XRectangle { X = (short)x, Y = (short)y, Width = (ushort)Math.Max(0, w), Height = (ushort)Math.Max(0, h) } },
+                w > 0 && h > 0 ? 1 : 0, ShapeSet, Unsorted); // no rectangles: the whole window is click-through
             XFlush(display);
         }
         catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
