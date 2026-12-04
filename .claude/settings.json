@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "reverse-engineering-skill": {
+      "source": { "source": "github", "repo": "EncidXVII/claude-reverse-engineering-skill" }
+    }
+  },
+  "enabledPlugins": {
+    "reverse-engineering@reverse-engineering-skill": true
+  }
+}
